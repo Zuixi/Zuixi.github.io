@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-copy">
+      &copy; {{ now.Year }} {{ site.Params.author }}
+      {{- with site.Params.footerNote }} · {{ . }}{{ end }}
+    </p>
+    <div class="footer-links">
+      {{- with site.Params.github }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      {{- end }}
+      {{- with site.Params.email }}
+      <a href="mailto:{{ . }}">Email</a>
+      {{- end }}
+      <a href="{{ "index.xml" | relURL }}">RSS</a>
+    </div>
+  </div>
+</footer>

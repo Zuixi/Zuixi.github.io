@@ -1,0 +1,46 @@
+# ==============================================================================
+# 个人作品集配置 — 展示在 /projects/ 与首页「精选项目」区
+# 新增项目只需按下方格式追加 [[items]] 条目即可
+# ==============================================================================
+
+[[items]]
+  name = "oh-my-md"
+  version = "v0.1.10"
+  summary = "免费开源、本地优先的跨平台 Markdown 编辑器，真正所见即所得实时预览，数十万行大文档依然保持流畅，支持 KaTeX 公式与 Mermaid 图表。"
+  shortSummary = "本地优先的开源 Markdown 编辑器，实时预览，超大文档依然流畅。"
+  category = "桌面应用"
+  stack = ["TypeScript", "Rust", "Tauri 2", "CodeMirror 6"]
+  status = "Active"
+  repo = "https://github.com/Zuixi/oh-my-md"
+  release = "https://github.com/Zuixi/oh-my-md/releases/latest"
+  demo = ""
+  post = ""
+  featured = true
+
+[[items]]
+  name = "Ching Serials"
+  version = "v0.0.9"
+  summary = "面向嵌入式工程师与 AI 辅助硬件调试的现代 Windows 串口工作台。支持多串口标签页、GPU 加速日志、实时波形、Modbus RTU 解码、CLI 及 MCP 协议接入。"
+  shortSummary = "面向嵌入式与 AI 硬件调试的现代 Windows 串口工作台，原生支持 MCP。"
+  category = "硬件与开发工具"
+  stack = ["C#", "Windows", "Win2D", "MCP"]
+  status = "Active"
+  repo = "https://github.com/Zuixi/ching-serials"
+  release = "https://github.com/Zuixi/ching-serials/releases/latest"
+  demo = ""
+  post = ""
+  featured = true
+
+[[items]]
+  name = "any-converter"
+  version = "v0.1.2"
+  summary = "高性能跨协议 LLM API 网关，在 OpenAI Chat / Responses、Claude Messages 与 Google Gemini 接口之间双向转换，支持多上游路由、故障切换与可观测性。"
+  shortSummary = "跨协议 LLM API 网关，打通 OpenAI / Claude / Gemini 接口双向转换与路由。"
+  category = "基础设施与 CLI"
+  stack = ["Rust", "LLM Gateway", "OpenAI / Claude / Gemini"]
+  status = "Active"
+  repo = "https://github.com/Zuixi/any-converter"
+  release = "https://github.com/Zuixi/any-converter/releases/latest"
+  demo = ""
+  post = ""
+  featured = true

@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{- $projects := hugo.Data.projects.items -}}
+
+<header class="page-header reveal">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="page-desc">{{ . }}</p>
+  {{- end }}
+</header>
+
+{{- if $projects }}
+<section class="project-list reveal" style="--delay: 50ms" aria-label="个人作品列表">
+  {{- range $projects }}
+  <article class="project-card">
+    <div class="project-head">
+      <div class="project-title-group">
+        <h2 class="project-name">
+          <a href="{{ .repo | default .demo }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+        </h2>
+        {{- with .version }}
+        <span class="project-version">{{ . }}</span>
+        {{- end }}
+      </div>
+      {{- with .status }}
+      <span class="project-status is-{{ lower . }}">
+        <span class="status-dot" aria-hidden="true"></span>
+        {{ . }}
+      </span>
+      {{- end }}
+    </div>
+
+    <p class="project-summary">{{ .summary }}</p>
+
+    <div class="project-foot">
+      <div class="project-stack">
+        {{- range .stack }}
+        <span class="stack-chip">{{ . }}</span>
+        {{- end }}
+      </div>
+      <div class="project-links">
+        {{- with .repo }}
+        <a class="project-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        {{- end }}
+        {{- with .release }}
+        <a class="project-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Release ↗</a>
+        {{- end }}
+        {{- with .demo }}
+        <a class="project-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">主页 ↗</a>
+        {{- end }}
+        {{- with .post }}
+        <a class="project-link is-internal" href="{{ . | relURL }}">开发笔记 &rarr;</a>
+        {{- end }}
+      </div>
+    </div>
+  </article>
+  {{- end }}
+</section>
+{{- else }}
+<p class="empty-hint">暂无展示项目，可在 <code>data/projects.toml</code> 中添加。</p>
+{{- end }}
+{{ end }}

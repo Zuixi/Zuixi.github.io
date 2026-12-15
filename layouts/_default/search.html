@@ -1,0 +1,25 @@
+{{ define "main" }}
+<header class="page-header reveal">
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="page-desc">按关键词或标签实时检索全站文章与想法，按 <kbd>/</kbd> 快速聚焦。</p>
+</header>
+
+<section class="search-panel reveal" style="--delay: 50ms" data-index-url="{{ "index.json" | relURL }}">
+  <div class="search-input-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-3.5-3.5"></path>
+    </svg>
+    <input
+      id="search-input"
+      class="search-input"
+      type="search"
+      placeholder="输入关键词，例如 Hugo、Go、设计、随笔…"
+      autocomplete="off"
+      autofocus
+    >
+  </div>
+  <div id="search-status" class="search-status" aria-live="polite"></div>
+  <ul id="search-results" class="post-list search-results"></ul>
+</section>
+{{ end }}

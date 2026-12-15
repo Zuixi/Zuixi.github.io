@@ -1,0 +1,111 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $thoughts := where site.RegularPages "Section" "thoughts" -}}
+{{- $featuredProjects := where hugo.Data.projects.items "featured" true -}}
+{{- $postsLimit := site.Params.recentPostsCount | default 8 -}}
+{{- $thoughtsLimit := site.Params.recentThoughtsCount | default 4 -}}
+
+{{- partial "welcome-banner.html" . -}}
+
+<section class="home-section reveal" style="--delay: 60ms">
+  <div class="section-heading">
+    <h2>近期文章</h2>
+    <a class="section-more" href="{{ "/posts/" | relURL }}">全部文章 &rarr;</a>
+  </div>
+
+  {{- if $posts }}
+  <ul class="post-list">
+    {{- range first $postsLimit $posts }}
+    <li class="post-row">
+      <a class="post-row-link" href="{{ .RelPermalink }}">
+        <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span class="post-row-body">
+          <span class="post-row-title">{{ .Title }}</span>
+          {{- with .RawSummary }}
+          <span class="post-row-summary">{{ . }}</span>
+          {{- end }}
+        </span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="empty-hint">还没有发布文章，运行 <code>hugo new posts/first-post.md</code> 开始写作。</p>
+  {{- end }}
+</section>
+
+{{- if $featuredProjects }}
+<section class="home-section reveal" style="--delay: 100ms">
+  <div class="section-heading">
+    <h2>精选项目</h2>
+    <a class="section-more" href="{{ "/projects/" | relURL }}">全部项目 &rarr;</a>
+  </div>
+
+  <div class="project-list is-compact">
+    {{- range $featuredProjects }}
+    <article class="project-card project-card-compact">
+      <div class="project-head">
+        <div class="project-title-group">
+          <h3 class="project-name">
+            <a href="{{ .repo | default .demo }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+          </h3>
+          {{- with .version }}
+          <span class="project-version">{{ . }}</span>
+          {{- end }}
+        </div>
+        <div class="project-links">
+          {{- with .repo }}
+          <a class="project-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          {{- end }}
+          {{- with .release }}
+          <a class="project-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Release ↗</a>
+          {{- end }}
+        </div>
+      </div>
+      <p class="project-summary">{{ .shortSummary | default .summary }}</p>
+      <div class="project-stack">
+        {{- range .stack }}
+        <span class="stack-chip">{{ . }}</span>
+        {{- end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- if $thoughts }}
+<section class="home-section reveal" style="--delay: 140ms">
+  <div class="section-heading">
+    <h2>想法与随笔</h2>
+    <a class="section-more" href="{{ "/thoughts/" | relURL }}">查看全部 &rarr;</a>
+  </div>
+
+  <div class="thoughts-timeline is-compact">
+    {{- range first $thoughtsLimit $thoughts }}
+    <article class="thought-item">
+      <div class="thought-meta">
+        <a class="thought-date" href="{{ .RelPermalink }}">
+          <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+        </a>
+        {{- range .Params.tags }}
+        <a class="tag-pill" href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>
+        {{- end }}
+      </div>
+      {{- if gt (len (.Plain)) 320 }}
+      <h3 class="thought-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <div class="thought-body prose prose-compact">
+        <p>{{ .Summary | plainify | truncate 180 }}</p>
+      </div>
+      <a class="thought-readmore" href="{{ .RelPermalink }}">展开全文 &rarr;</a>
+      {{- else }}
+      <div class="thought-body prose prose-compact">
+        {{ .Content }}
+      </div>
+      {{- end }}
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+{{ end }}

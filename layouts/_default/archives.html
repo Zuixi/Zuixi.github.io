@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{- $allPages := where site.RegularPages "Section" "in" (slice "posts" "thoughts") -}}
+
+<header class="page-header reveal">
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="page-desc">共收录 {{ len $allPages }} 篇开发笔记与想法记录。</p>
+</header>
+
+{{- if site.Taxonomies.tags }}
+<section class="archive-tags reveal" style="--delay: 40ms" aria-label="标签">
+  {{- range site.Taxonomies.tags.ByCount }}
+  <a class="tag-pill" href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} <span class="tag-count">{{ .Count }}</span></a>
+  {{- end }}
+</section>
+{{- end }}
+
+<section class="archive-groups reveal" style="--delay: 80ms">
+  {{- range $allPages.GroupByDate "2006" }}
+  <div class="archive-year-group">
+    <h2 class="archive-year">{{ .Key }} <span class="archive-year-count">{{ len .Pages }}</span></h2>
+    <ul class="post-list">
+      {{- range .Pages }}
+      <li class="post-row">
+        <a class="post-row-link" href="{{ .RelPermalink }}">
+          <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+          <span class="post-row-body">
+            <span class="post-row-title">
+              {{ .Title }}
+              {{- if eq .Section "thoughts" }}<span class="kind-badge">想法</span>{{ end }}
+            </span>
+          </span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</section>
+{{ end }}

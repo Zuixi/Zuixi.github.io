@@ -1,0 +1,141 @@
+# ==============================================================================
+# Hugo 站点配置 — GitHub Pages (https://zuixi.github.io/)
+# ==============================================================================
+baseURL = "https://zuixi.github.io/"
+locale = "zh-cn"
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+title = "Zuixi's Notes"
+enableRobotsTXT = true
+enableGitInfo = false
+
+[pagination]
+  pagerSize = 15
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[permalinks]
+  posts = "/posts/:slug/"
+  thoughts = "/thoughts/:slug/"
+
+[menus]
+  [[menus.main]]
+    name = "文章"
+    url = "/posts/"
+    weight = 10
+  [[menus.main]]
+    name = "想法"
+    url = "/thoughts/"
+    weight = 20
+  [[menus.main]]
+    name = "项目"
+    url = "/projects/"
+    weight = 22
+  [[menus.main]]
+    name = "标签"
+    url = "/tags/"
+    weight = 25
+  [[menus.main]]
+    name = "归档"
+    url = "/archives/"
+    weight = 30
+  [[menus.main]]
+    name = "搜索"
+    url = "/search/"
+    weight = 40
+  [[menus.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 50
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      footnote = true
+      linkify = true
+      strikethrough = true
+      table = true
+      taskList = true
+      typographer = true
+  [markup.highlight]
+    noClasses = false
+    guessSyntax = true
+    tabWidth = 2
+    codeFences = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[params]
+  description = "记录开发实践、技术学习与日常思考的静态空间。"
+  author = "Zuixi"
+  tagline = "Hi, this is Zuixi. 记录开发实践、技术学习笔记，以及一些不急于过时的想法。"
+  # 社交链接（页脚与快捷入口使用，留空则自动隐藏）
+  github = "https://github.com/Zuixi"
+  email = "zeehappy@outlook.com"
+  # 首页展示数量
+  recentPostsCount = 8
+  recentThoughtsCount = 4
+  # 文章默认开关
+  showToc = true
+  showReadingTime = true
+  # 自定义页脚版权声明
+  footerNote = "Built with Hugo · Hosted on GitHub Pages"
+
+  # 欢迎卡片（显示在首页与 /posts/ 顶部）
+  [params.intro]
+    title = "👋 Welcome to Zuixi's Notes"
+    content = "Hi, this is Zuixi. 我在这里记录开发实践、技术学习笔记，并留存一些不急于过时的静态想法。"
+
+  # 社交图标列表（支持 github / x / twitter / rss / email / link / zhihu / instagram / linkedin，url 留空自动隐藏）
+  [[params.socialIcons]]
+    name = "github"
+    title = "GitHub"
+    url = "https://github.com/Zuixi"
+  [[params.socialIcons]]
+    name = "x"
+    title = "X / Twitter"
+    url = "https://x.com/qinglee720"
+  [[params.socialIcons]]
+    name = "zhihu"
+    title = "知乎"
+    url = "https://www.zhihu.com/people/fei-yue-5-63"
+  [[params.socialIcons]]
+    name = "link"
+    title = "关于我"
+    url = "/about/"
+  [[params.socialIcons]]
+    name = "email"
+    title = "Email"
+    url = "mailto:zeehappy@outlook.com"
+  [[params.socialIcons]]
+    name = "rss"
+    title = "RSS 订阅"
+    url = "/index.xml"
+
+  # ----------------------------------------------------------------------------
+  # Giscus 评论配置（基于 GitHub Discussions）
+  # 前往 https://giscus.app/zh-CN 填写仓库后，将对应参数粘贴到下方即可启用
+  # ----------------------------------------------------------------------------
+  [params.giscus]
+    enable = true
+    repo = "Zuixi/Zuixi.github.io"
+    repoId = "R_kgDOWTylgg"
+    category = "Announcements"
+    categoryId = "DIC_kwDOWTylgs4DNfnt"
+    mapping = "pathname"
+    strict = "0"
+    reactionsEnabled = "1"
+    emitMetadata = "0"
+    inputPosition = "top"
+    lang = "zh-CN"
+    lightTheme = "noborder_light"
+    darkTheme = "noborder_dark"
+    loading = "lazy"

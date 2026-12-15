@@ -1,0 +1,40 @@
+{{ define "main" }}
+<header class="page-header reveal">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="page-desc">{{ . }}</p>
+  {{- end }}
+</header>
+
+{{- $paginator := .Paginate .Pages -}}
+{{- if $paginator.Pages }}
+<div class="thoughts-timeline reveal" style="--delay: 60ms">
+  {{- range $paginator.Pages }}
+  <article class="thought-item">
+    <div class="thought-meta">
+      <a class="thought-date" href="{{ .RelPermalink }}">
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02 · 15:04" }}</time>
+      </a>
+      {{- range .Params.tags }}
+      <a class="tag-pill" href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a>
+      {{- end }}
+    </div>
+    {{- if gt (len (.Plain)) 420 }}
+    <h2 class="thought-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <div class="thought-body prose prose-compact">
+      <p>{{ .Summary | plainify | truncate 220 }}</p>
+    </div>
+    <a class="thought-readmore" href="{{ .RelPermalink }}">展开全文 &rarr;</a>
+    {{- else }}
+    <div class="thought-body prose prose-compact">
+      {{ .Content }}
+    </div>
+    {{- end }}
+  </article>
+  {{- end }}
+</div>
+{{- partial "pagination.html" . -}}
+{{- else }}
+<p class="empty-hint">还没有记录想法，运行 <code>hugo new thoughts/note.md</code> 写下第一条吧。</p>
+{{- end }}
+{{ end }}

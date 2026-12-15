@@ -1,0 +1,38 @@
+{{- $g := site.Params.giscus -}}
+{{- $pageComments := .Params.comments | default true -}}
+{{- if and $g.enable $pageComments -}}
+<section class="comments-section" id="comments" aria-label="评论区">
+  <div class="comments-header">
+    <h2 class="comments-title">评论</h2>
+    <span class="comments-note">由 GitHub Discussions · Giscus 驱动</span>
+  </div>
+
+  {{- if and $g.repo $g.repoId $g.categoryId -}}
+  <div
+    class="giscus-wrapper"
+    data-giscus-repo="{{ $g.repo }}"
+    data-giscus-repo-id="{{ $g.repoId }}"
+    data-giscus-category="{{ $g.category | default "Announcements" }}"
+    data-giscus-category-id="{{ $g.categoryId }}"
+    data-giscus-mapping="{{ $g.mapping | default "pathname" }}"
+    data-giscus-strict="{{ $g.strict | default "0" }}"
+    data-giscus-reactions="{{ $g.reactionsEnabled | default "1" }}"
+    data-giscus-emit-metadata="{{ $g.emitMetadata | default "0" }}"
+    data-giscus-input-position="{{ $g.inputPosition | default "top" }}"
+    data-giscus-lang="{{ $g.lang | default "zh-CN" }}"
+    data-giscus-light-theme="{{ $g.lightTheme | default "noborder_light" }}"
+    data-giscus-dark-theme="{{ $g.darkTheme | default "noborder_dark" }}"
+    data-giscus-loading="{{ $g.loading | default "lazy" }}"
+  ></div>
+  {{- else -}}
+  <div class="giscus-placeholder">
+    <p><strong>Giscus 评论尚未配置完成</strong></p>
+    <p>
+      在 GitHub 仓库开启 <code>Discussions</code> 并安装 <a href="https://github.com/apps/giscus" target="_blank" rel="noopener noreferrer">giscus app</a> 后，前往
+      <a href="https://giscus.app/zh-CN" target="_blank" rel="noopener noreferrer">giscus.app/zh-CN</a> 获取参数，并填入
+      <code>hugo.toml</code> 的 <code>[params.giscus]</code>（<code>repo</code>、<code>repoId</code>、<code>categoryId</code>）即可自动启用。
+    </p>
+  </div>
+  {{- end -}}
+</section>
+{{- end -}}

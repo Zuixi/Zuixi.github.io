@@ -1,0 +1,22 @@
+{{- $intro := site.Params.intro -}}
+{{- $title := $intro.title | default (printf "👋 Welcome to %s" site.Title) -}}
+{{- $content := $intro.content | default site.Params.tagline | default site.Params.description -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $thoughts := where site.RegularPages "Section" "thoughts" -}}
+
+<section class="intro-block reveal">
+  <h1 class="intro-title">{{ $title }}</h1>
+  <p class="intro-tagline">{{ $content }}</p>
+  <div class="intro-actions">
+    {{- partial "social-icons.html" . -}}
+    <div class="intro-meta">
+      {{- if eq .Section "posts" -}}
+      <span>共 {{ len $posts }} 篇文章</span>
+      {{- else -}}
+      <span>{{ len $posts }} 篇文章</span>
+      <span class="meta-sep" aria-hidden="true">/</span>
+      <span>{{ len $thoughts }} 条想法</span>
+      {{- end -}}
+    </div>
+  </div>
+</section>

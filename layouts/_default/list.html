@@ -1,0 +1,39 @@
+{{ define "main" }}
+<header class="page-header reveal">
+  <h1 class="page-title">
+    {{- if eq .Kind "term" -}}#{{ .Title }}{{- else -}}{{ .Title }}{{- end -}}
+  </h1>
+  {{- with .Description }}
+  <p class="page-desc">{{ . }}</p>
+  {{- else }}
+  {{- if eq .Kind "term" }}
+  <p class="page-desc">共 {{ len .Pages }} 篇相关记录</p>
+  {{- end }}
+  {{- end }}
+</header>
+
+{{- $paginator := .Paginate .Pages -}}
+{{- if $paginator.Pages }}
+<ul class="post-list reveal" style="--delay: 60ms">
+  {{- range $paginator.Pages }}
+  <li class="post-row">
+    <a class="post-row-link" href="{{ .RelPermalink }}">
+      <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <span class="post-row-body">
+        <span class="post-row-title">
+          {{ .Title }}
+          {{- if and (eq $.Kind "term") (eq .Section "thoughts") }}<span class="kind-badge">想法</span>{{ end }}
+        </span>
+        {{- with .RawSummary }}
+        <span class="post-row-summary">{{ . }}</span>
+        {{- end }}
+      </span>
+    </a>
+  </li>
+  {{- end }}
+</ul>
+{{- partial "pagination.html" . -}}
+{{- else }}
+<p class="empty-hint">暂无内容。</p>
+{{- end }}
+{{ end }}

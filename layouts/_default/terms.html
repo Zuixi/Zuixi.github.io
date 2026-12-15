@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{- $terms := .Data.Terms.ByCount -}}
+
+<header class="page-header reveal">
+  <h1 class="page-title">标签</h1>
+  <p class="page-desc">共 {{ len $terms }} 个主题标签，按内容数量排序。</p>
+</header>
+
+{{- if $terms }}
+<section class="tags-cloud reveal" style="--delay: 40ms" aria-label="全部标签">
+  {{- range $terms }}
+  <a class="tag-pill tag-pill-lg" href="{{ .Page.RelPermalink }}">
+    <span>#{{ .Page.Title }}</span>
+    <span class="tag-count">{{ .Count }}</span>
+  </a>
+  {{- end }}
+</section>
+
+<section class="tags-directory reveal" style="--delay: 90ms" aria-label="标签目录">
+  {{- range $terms }}
+  <div class="tag-dir-card">
+    <div class="tag-dir-head">
+      <a class="tag-dir-name" href="{{ .Page.RelPermalink }}">#{{ .Page.Title }}</a>
+      <span class="tag-dir-count">{{ .Count }} 篇</span>
+    </div>
+    <ul class="tag-dir-posts">
+      {{- range first 3 .Pages }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</section>
+{{- else }}
+<p class="empty-hint">暂无标签。</p>
+{{- end }}
+{{ end }}

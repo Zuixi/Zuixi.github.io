@@ -1,0 +1,17 @@
+{{- if gt .Paginator.TotalPages 1 -}}
+<nav class="pagination" aria-label="分页导航">
+  {{- if .Paginator.HasPrev -}}
+  <a class="page-btn" href="{{ .Paginator.Prev.URL }}">&larr; 上一页</a>
+  {{- else -}}
+  <span class="page-btn is-disabled">&larr; 上一页</span>
+  {{- end -}}
+
+  <span class="page-info">{{ .Paginator.PageNumber }} / {{ .Paginator.TotalPages }}</span>
+
+  {{- if .Paginator.HasNext -}}
+  <a class="page-btn" href="{{ .Paginator.Next.URL }}">下一页 &rarr;</a>
+  {{- else -}}
+  <span class="page-btn is-disabled">下一页 &rarr;</span>
+  {{- end -}}
+</nav>
+{{- end -}}

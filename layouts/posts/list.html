@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- partial "welcome-banner.html" . -}}
+
+{{- $paginator := .Paginate .Pages -}}
+{{- if $paginator.Pages }}
+<section class="home-section reveal" style="--delay: 60ms">
+  <div class="section-heading">
+    <h2>全部文章</h2>
+  </div>
+  <ul class="post-list">
+    {{- range $paginator.Pages }}
+    <li class="post-row">
+      <a class="post-row-link" href="{{ .RelPermalink }}">
+        <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        <span class="post-row-body">
+          <span class="post-row-title">{{ .Title }}</span>
+          {{- with .RawSummary }}
+          <span class="post-row-summary">{{ . }}</span>
+          {{- end }}
+        </span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- partial "pagination.html" . -}}
+</section>
+{{- else }}
+<p class="empty-hint">暂无文章。</p>
+{{- end }}
+{{ end }}
